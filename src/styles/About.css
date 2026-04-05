@@ -1,0 +1,203 @@
+.about {
+  padding: 120px 60px;
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.about::before {
+  content: '75';
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-size: 400px;
+  font-weight: 700;
+  color: rgba(201, 168, 76, 0.03);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* ── Left ── */
+.section-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-eyebrow::before {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.about-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 30px;
+}
+
+.about-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.about-text {
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(245, 245, 240, 0.55);
+  margin-bottom: 18px;
+}
+
+.about-link {
+  display: inline-block;
+  margin-top: 16px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-decoration: none;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.4);
+  padding-bottom: 4px;
+  transition: border-color 0.3s, letter-spacing 0.3s;
+}
+
+.about-link:hover {
+  border-color: var(--gold);
+  letter-spacing: 3px;
+}
+
+/* ── Right image block ── */
+.about-right { position: relative; }
+
+.about-image-block {
+  position: relative;
+  height: 520px;
+}
+
+/* Gambar besar - kiri atas */
+.main-img-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 68%;
+  height: 70%;
+  overflow: hidden;
+  border: 1px solid rgba(201, 168, 76, 0.18);
+  border-radius: 2px;
+}
+
+/* Gambar kecil - kanan bawah */
+.small-img-wrap {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 55%;
+  height: 48%;
+  overflow: hidden;
+  border: 1px solid rgba(201, 168, 76, 0.18);
+  border-radius: 2px;
+}
+
+.about-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.main-img-wrap:hover .about-img,
+.small-img-wrap:hover .about-img {
+  transform: scale(1.05);
+}
+
+/* Gradient overlay bawah tiap gambar */
+.main-img-wrap::after,
+.small-img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.img-label {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  font-weight: 600;
+  z-index: 2;
+  text-transform: uppercase;
+}
+
+/* Badge emas */
+.about-badge {
+  position: absolute;
+  bottom: 30%;
+  left: 59%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  box-shadow: 0 0 40px rgba(201, 168, 76, 0.45);
+}
+
+.badge-num {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--black);
+  line-height: 1;
+}
+
+.badge-text {
+  font-family: var(--font-ui);
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  color: var(--black);
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .about { padding: 80px 24px; }
+  .about-inner { grid-template-columns: 1fr; gap: 0; }
+  .about-right { display: none; }
+}

@@ -1,0 +1,231 @@
+.services {
+  padding: 120px 60px;
+  background: var(--black);
+  position: relative;
+}
+
+.services-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.services-title {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.15;
+  margin-top: 12px;
+}
+
+.services-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* ── Tabs ── */
+.models-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(245, 245, 240, 0.45);
+  padding: 10px 26px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tab-btn:hover {
+  border-color: rgba(201, 168, 76, 0.45);
+  color: var(--gold);
+}
+
+.tab-active {
+  background: var(--gold) !important;
+  border-color: var(--gold) !important;
+  color: var(--black) !important;
+}
+
+/* ── Showcase grid ── */
+.model-showcase {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* ── Visual / gambar ── */
+.model-visual {
+  position: relative;
+  height: 440px;
+  background: var(--dark-2);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* Glow accent sesuai warna model */
+.model-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 50%,
+    color-mix(in srgb, var(--accent, #c9a84c) 18%, transparent) 0%,
+    transparent 70%
+  );
+  z-index: 1;
+  pointer-events: none;
+  transition: background 0.5s ease;
+}
+
+/* Gambar mobil */
+.model-car-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  animation: imgFadeIn 0.45s ease forwards;
+  transition: transform 0.6s ease;
+}
+
+.model-visual:hover .model-car-img {
+  transform: scale(1.04);
+}
+
+@keyframes imgFadeIn {
+  from { opacity: 0; transform: scale(1.06); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Overlay gradient bawah */
+.model-img-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Badge kategori */
+.model-category-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--gold);
+  background: rgba(0,0,0,0.65);
+  padding: 6px 14px;
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  z-index: 3;
+  text-transform: uppercase;
+}
+
+/* ── Info panel ── */
+.model-info { padding: 10px 0; }
+
+.model-name {
+  font-family: var(--font-display);
+  font-size: 50px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 18px;
+}
+
+.model-desc {
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(245, 245, 240, 0.5);
+  margin-bottom: 28px;
+}
+
+.model-specs {
+  display: flex;
+  gap: 44px;
+  margin-bottom: 24px;
+  padding: 22px 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.spec {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.spec-val {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.spec-key {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gray);
+  text-transform: uppercase;
+}
+
+.model-price {
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 28px;
+}
+
+.model-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(245, 245, 240, 0.2);
+  color: var(--white);
+  padding: 14px 28px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .services { padding: 80px 24px; }
+  .model-showcase { grid-template-columns: 1fr; gap: 40px; }
+  .model-visual { height: 260px; }
+  .model-name { font-size: 36px; }
+  .spec-val { font-size: 26px; }
+}
